@@ -1,86 +1,134 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Share2, Mail, Calendar, User } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import { siteConfig, wartaData } from "@/lib/cms";
+import { ShareButtons } from "./ShareButtons";
 
-const artikelDetail = {
-  slug: "prestasi-olimpiade-matematika-2027",
-  title: "Siswa MI Al-Khoriyah Raih Juara 1 Olimpiade Matematika Tingkat Kabupaten",
-  category: "Prestasi Siswa",
-  date: "14 Desember 2026",
-  author: "Admin MI Al-Khoriyah",
-  content: `
-    <p>Siswa kelas 6 MI Al-Khoriyah BANI YUSUF berhasil meraih prestasi luar biasa dengan meraih juara 1 dalam kompetisi Olimpiade Matematika Tingkat Kabupaten yang digelar pada Sabtu, 12 Desember 2026.</p>
-    <p>Kompetisi yang diikuti oleh 25 madrasah dari seluruh kabupaten ini mencakup materi matematika dari kelas 1 hingga 6. Representasi kami, Ahmad Fauzi dari kelas 6B, berhasil mengalahkan peserta lain dengan skor tertinggi.</p>
-    <p>"Kami sangat bangga dengan prestasi Ahmad. Ini adalah bukti bahwa program pembelajaran kami yang menggabungkan kurikulum Kemenag dan Kurikulum Merdeka berhasil menghasilkan siswa yang unggul," kata Kepala Madrasah, Ustadzah Aisyah, S.Pd.</p>
-    <p>Prestasi ini menambah koleksi trofi madrasah yang semakin menebar. Kami berterima kasih kepada guru pengamping dan orang tua yang telah mendukung.</p>
-  `,
-};
+export function generateStaticParams() {
+  return wartaData.map((artikel) => ({
+    slug: artikel.slug,
+  }));
+}
 
-export default function WartaDetailPage({ params }: { params: { slug: string } }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const artikel = wartaData.find((item) => item.slug === slug);
+
+  if (!artikel) {
+    return {
+      title: "Artikel Tidak Ditemukan",
+    };
+  }
+
+  return {
+    title: artikel.title,
+    description: artikel.excerpt,
+    openGraph: {
+      title: artikel.title,
+      description: artikel.excerpt,
+      type: "article",
+      publishedTime: artikel.isoDate,
+      authors: [artikel.author],
+      images: [
+        {
+          url: artikel.image,
+          width: 1200,
+          height: 750,
+          alt: artikel.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: artikel.title,
+      description: artikel.excerpt,
+      images: [artikel.image],
+    },
+  };
+}
+
+export default async function WartaDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const artikel = wartaData.find((item) => item.slug === slug);
+
+  if (!artikel) {
+    notFound();
+  }
+
+  const shareUrl = `${siteConfig.siteUrl.replace(/\/$/, "")}/warta/${artikel.slug}`;
+
   return (
-    <div className="flex flex-col flex-1">
-      <section className="py-8 bg-white">
-        <div className="max-w-3xl mx-auto px-6">
-          <nav className="mb-8">
-            <Link href="/warta" className="text-emerald-600 hover:text-emerald-500 flex items-center gap-1 text-sm font-medium">
-              <span>←</span> Kembali ke Warta
-            </Link>
-          </nav>
+    <div className="flex flex-col flex-1 bg-white py-10 lg:py-14">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 w-full">
+        <nav className="mb-8">
+          <Link
+            href="/warta"
+            className="inline-flex items-center gap-2 min-h-11 text-emerald-700 hover:text-emerald-900 font-bold text-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Warta &amp; Prestasi</span>
+          </Link>
+        </nav>
 
-          <article>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded uppercase">
-                {artikelDetail.category}
-              </span>
-              <span className="text-xs text-emerald-500">
-                <Calendar className="w-3 h-3 mr-1" />
-                {artikelDetail.date}
-              </span>
-            </div>
+        <article>
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-md">
+              {artikel.categoryLabel}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+              <Calendar className="w-3.5 h-3.5" />
+              {artikel.date}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+              <Clock className="w-3.5 h-3.5" />
+              {artikel.readTime}
+            </span>
+          </div>
 
-            <h1 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-6 leading-tight">
-              {artikelDetail.title}
-            </h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-950 mb-5 leading-tight">
+            {artikel.title}
+          </h1>
 
-            <div className="flex items-center gap-4 text-sm text-emerald-600 mb-8 border-b border-emerald-100 pb-4">
-              <div className="flex items-center gap-2">
-                <User className="w-4 h-4" />
-                <span>{artikelDetail.author}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Share2 className="w-4 h-4 cursor-pointer hover:text-emerald-600 transition-colors" />
-                <span className="cursor-pointer hover:text-emerald-600 transition-colors">Bagikan</span>
-              </div>
-            </div>
+          <div className="flex items-center gap-2 text-sm text-emerald-800 mb-6 pb-4 border-b border-emerald-100">
+            <User className="w-4 h-4 text-emerald-700" />
+            <span className="font-semibold">{artikel.author}</span>
+          </div>
 
-            <div className="prose prose-lg text-emerald-700 max-w-none" dangerouslySetInnerHTML={{ __html: artikelDetail.content }} />
+          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-emerald-100 mb-8 bg-emerald-50">
+            <Image
+              src={artikel.image}
+              alt={artikel.title}
+              fill
+              preload
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
 
-            <div className="mt-12 p-6 rounded-2xl border border-emerald-200 bg-emerald-50">
-              <h3 className="font-bold text-emerald-900 mb-3">Bagikan Artikel Ini</h3>
-              <div className="flex gap-3">
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(artikelDetail.title + " - " + "https://mialkhoriyah.sch.id/warta/" + artikelDetail.slug)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg text-sm font-medium hover:bg-green-600 transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-green-500">
-                    <span className="text-[10px]">✓</span>
-                  </span>
-                  WhatsApp
-                </a>
-                <a
-                  href={"https://www.facebook.com/sharer/sharer.php?u=https://mialkhoriyah.sch.id/warta/" + artikelDetail.slug}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
-                >
-                  <span>Facebook</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+          <div className="space-y-5 text-emerald-950/90 text-base sm:text-lg leading-relaxed">
+            {artikel.content.map((paragraf, idx) => (
+              <p key={idx}>{paragraf}</p>
+            ))}
+          </div>
+
+          <div className="mt-12 p-6 rounded-2xl border border-emerald-200 bg-emerald-50">
+            <h2 className="font-bold text-emerald-950 mb-3 text-base sm:text-lg">
+              Bagikan Informasi Ini
+            </h2>
+            <ShareButtons title={artikel.title} url={shareUrl} />
+          </div>
+        </article>
+      </div>
     </div>
   );
 }

@@ -29,6 +29,16 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+tmp/
+
+# caches
+.eslintcache
 
 # env files (can opt-in for committing if needed)
 .env*

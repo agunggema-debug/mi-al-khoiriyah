@@ -1,80 +1,132 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import Image from "next/image";
+import { cacheLife } from "next/cache";
+import { Mail, Phone, MapPin, Clock, ExternalLink } from "lucide-react";
+import { getWhatsAppUrl, siteConfig } from "@/lib/cms";
 
-export default function Footer() {
+export default async function Footer() {
+  "use cache";
+  cacheLife("max");
+
   return (
-    <footer className="bg-emerald-900 text-white pt-12 pb-8">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
+    <footer className="bg-emerald-950 text-white pt-14 pb-24 md:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div className="lg:col-span-2 space-y-5">
+            <div className="flex items-center gap-3">
+              <Image src="/logo.png" alt={`Logo Resmi ${siteConfig.namaSekolah}`} width={52} height={52} className="h-13 w-13 object-contain bg-white rounded-xl p-1 shrink-0" />
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">{siteConfig.namaSekolah}</h2>
+                <p className="text-xs text-emerald-300 font-medium">{siteConfig.yayasan}</p>
               </div>
-              <span className="text-xl font-bold tracking-tight">MI Al-Khoriyah BANI YUSUF</span>
             </div>
-            <p className="text-emerald-200 text-sm leading-relaxed max-w-xs">
-              Madrasah Ibtidaiyah yang mengedepankan pembentukan karakter Islami, akademik unggul, dan lingkungan belajar yang aman.
-            </p>
-            <div className="flex gap-4 mt-6">
-              <a href="#" className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center hover:bg-emerald-700"><span className="text-xs font-bold">IG</span></a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center hover:bg-emerald-700"><span className="text-xs font-bold">YT</span></a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center hover:bg-emerald-700"><span className="text-xs font-bold">TT</span></a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center hover:bg-emerald-700"><span className="text-xs font-bold">FB</span></a>
+            <p className="text-emerald-100/80 text-sm leading-relaxed max-w-md">{siteConfig.deskripsiSingkat}</p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {siteConfig.sosialMedia.map((sos) => (
+                <a
+                  key={sos.name}
+                  href={sos.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${sos.name} ${siteConfig.namaSekolah}`}
+                  className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-xl bg-emerald-900 border border-emerald-800 text-emerald-100 hover:bg-emerald-800 hover:text-white transition-colors text-xs font-semibold"
+                >
+                  <span>{sos.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                </a>
+              ))}
             </div>
           </div>
+
           <div>
-            <h3 className="text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-6">Navigasi Cepat</h3>
-            <ul className="space-y-3">
-              <li><Link href="/" className="text-emerald-200 text-sm hover:text-emerald-400">Beranda</Link></li>
-              <li><Link href="/profil" className="text-emerald-200 text-sm hover:text-emerald-400">Profil Madrasah</Link></li>
-              <li><Link href="/program" className="text-emerald-200 text-sm hover:text-emerald-400">Program & Kurikulum</Link></li>
-              <li><Link href="/fasilitas" className="text-emerald-200 text-sm hover:text-emerald-400">Fasilitas</Link></li>
-              <li><Link href="/warta" className="text-emerald-200 text-sm hover:text-emerald-400">Warta & Prestasi</Link></li>
-              <li><Link href="/ppdb" className="text-emerald-200 text-sm hover:text-emerald-400">PPDB Online</Link></li>
-              <li><Link href="/kontak" className="text-emerald-200 text-sm hover:text-emerald-400">Kontak & Lokasi</Link></li>
+            <h3 className="text-sm font-bold text-amber-400 uppercase tracking-wider mb-5">Navigasi Cepat</h3>
+            <ul className="space-y-2.5">
+              <li>
+                <Link href="/" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Beranda
+                </Link>
+              </li>
+              <li>
+                <Link href="/profil" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Profil Madrasah
+                </Link>
+              </li>
+              <li>
+                <Link href="/program" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Program &amp; Kurikulum
+                </Link>
+              </li>
+              <li>
+                <Link href="/fasilitas" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Fasilitas
+                </Link>
+              </li>
+              <li>
+                <Link href="/warta" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Warta &amp; Prestasi
+                </Link>
+              </li>
+              <li>
+                <Link href="/ppdb" className="inline-flex items-center min-h-9 text-amber-300 font-semibold text-sm hover:text-amber-200 transition-colors">
+                  PPDB T.A. {siteConfig.ppdb.tahunAjaran}
+                </Link>
+              </li>
+              <li>
+                <Link href="/kontak" className="inline-flex items-center min-h-9 text-emerald-100/85 text-sm hover:text-amber-300 transition-colors">
+                  Kontak &amp; Lokasi
+                </Link>
+              </li>
             </ul>
           </div>
+
           <div>
-            <h3 className="text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-6">Kontak Kami</h3>
+            <h3 className="text-sm font-bold text-amber-400 uppercase tracking-wider mb-5">Kontak Resmi</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-emerald-200 text-sm">Alamat</p>
-                  <p className="text-emerald-300 text-sm max-w-xs">Jl. Raya Bani Yusuf, Kec. Al Khoriyah</p>
+                <MapPin className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-white text-xs font-semibold uppercase tracking-wide">Alamat Madrasah</p>
+                  <p className="text-emerald-100/80 text-sm break-words">{siteConfig.kontak.alamat}</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-emerald-200 text-sm">Telepon</p>
-                  <p className="text-emerald-300 text-sm">+62 812 3456 7890</p>
+                <Phone className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-white text-xs font-semibold uppercase tracking-wide">Telepon / WhatsApp</p>
+                  <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-emerald-100/85 text-sm hover:text-amber-300 transition-colors break-words">
+                    {siteConfig.kontak.telepon}
+                  </a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-emerald-200 text-sm">Email</p>
-                  <p className="text-emerald-300 text-sm">info@mialkhoriyah.sch.id</p>
+                <Mail className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-white text-xs font-semibold uppercase tracking-wide">Email Resmi</p>
+                  <a href={`mailto:${siteConfig.kontak.email}`} className="text-emerald-100/85 text-sm hover:text-amber-300 transition-colors break-all">
+                    {siteConfig.kontak.email}
+                  </a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-emerald-200 text-sm">Jam Operasional</p>
-                  <p className="text-emerald-300 text-sm">Senin - Jumat: 07:00 - 15:00 WIB</p>
+                <Clock className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-white text-xs font-semibold uppercase tracking-wide">Jam Pelayanan &amp; PPDB</p>
+                  <p className="text-emerald-100/80 text-sm">{siteConfig.kontak.jamOperasional}</p>
+                  <p className="text-emerald-200/75 text-xs mt-0.5">{siteConfig.kontak.jamSabtu}</p>
                 </div>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-emerald-800 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-emerald-400">
-            <p>&copy; 2026 MI Al-Khoriyah BANI YUSUF. Hak Cipta Dilindungi.</p>
-            <p>Dengan ❤️ untuk generasi Qur'ani</p>
+
+        <div className="border-t border-emerald-900 pt-7">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-emerald-300/80 text-center md:text-left">
+            <p>
+              &copy; {new Date().getFullYear()} {siteConfig.namaSekolah}. Hak Cipta Dilindungi.
+            </p>
+            <p>
+              NPSN: {siteConfig.npsn} &bull; {siteConfig.akreditasi} &bull; Generasi Qur&apos;ani &amp; Berprestasi
+            </p>
           </div>
         </div>
       </div>
