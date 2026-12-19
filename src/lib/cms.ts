@@ -67,8 +67,8 @@ export interface TeacherItem {
 }
 
 export const siteConfig = {
-  namaSekolah: "MI Al-Khoiriyah BANI YUSUF",
-  namaPendek: "MI Al-Khoiriyah",
+  namaSekolah: "MI AL-KHOIRIYAH BANI YUSUF",
+  namaPendek: "MI AL-KHOIRIYAH",
   subNama: "BANI YUSUF",
   tagline: "Generasi Qur'ani, Berakhlak Mulia & Berprestasi",
   deskripsiSingkat: "Madrasah Ibtidaiyah terakreditasi yang memadukan kurikulum Kemenag & Kurikulum Merdeka, tahfidz Al-Qur'an, serta pembiasaan adab Islami.",
