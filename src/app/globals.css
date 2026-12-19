@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAFAF9;
-  --foreground: #064E3B;
-  --card: #FFFFFF;
-  --card-foreground: #064E3B;
+  --background: #fafaf9;
+  --foreground: #064e3b;
+  --card: #ffffff;
+  --card-foreground: #064e3b;
   --primary: #047857;
-  --primary-foreground: #FFFFFF;
-  --secondary: #D97706;
-  --secondary-foreground: #FFFFFF;
-  --muted: #ECFDF5;
-  --muted-foreground: #065F46;
-  --accent: #FEF3C7;
-  --accent-foreground: #92400E;
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
-  --border: #D1FAE5;
-  --input: #A7F3D0;
+  --primary-foreground: #ffffff;
+  --secondary: #d97706;
+  --secondary-foreground: #ffffff;
+  --muted: #ecfdf5;
+  --muted-foreground: #065f46;
+  --accent: #fef3c7;
+  --accent-foreground: #92400e;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d1fae5;
+  --input: #a7f3d0;
   --ring: #047857;
 }
 
@@ -48,7 +48,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 h1,

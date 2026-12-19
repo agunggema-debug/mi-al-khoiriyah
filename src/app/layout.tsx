@@ -31,13 +31,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.namaSekolah}`,
   },
   description: `Website resmi ${siteConfig.namaSekolah}. ${siteConfig.deskripsiSingkat} Info PPDB T.A. ${siteConfig.ppdb.tahunAjaran}.`,
-  keywords: [
-    "MI Al-Khoriyah BANI YUSUF",
-    "Madrasah Ibtidaiyah Batujajar",
-    "PPDB Madrasah",
-    "Sekolah Dasar Islam",
-    "Tahfidz Anak",
-  ],
+  keywords: ["MI Al-Khoriyah BANI YUSUF", "Madrasah Ibtidaiyah Batujajar", "PPDB Madrasah", "Sekolah Dasar Islam", "Tahfidz Anak"],
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -61,24 +55,14 @@ export const metadata: Metadata = {
     images: ["/images/hero-madrasah.png"],
   },
   icons: {
-    icon: [
-      { url: "/logo.png", type: "image/png" },
-      { url: "/favicon.ico" },
-    ],
+    icon: [{ url: "/logo.png", type: "image/png" }, { url: "/favicon.ico" }],
     apple: [{ url: "/logo.png", type: "image/png" }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="id"
-      className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}
-    >
+    <html lang="id" className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#FAFAF9] text-emerald-950">
         <Header />
         <main className="flex-1 flex flex-col">{children}</main>
