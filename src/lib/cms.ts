@@ -67,8 +67,8 @@ export interface TeacherItem {
 }
 
 export const siteConfig = {
-  namaSekolah: "MI Al-Khoiriyah BANI YUSUF",
-  namaPendek: "MI Al-Khoiriyah",
+  namaSekolah: "MI AL-KHOIRIYAH BANI YUSUF",
+  namaPendek: "MI AL-KHOIRIYAH",
   subNama: "BANI YUSUF",
   tagline: "Generasi Qur'ani, Berakhlak Mulia & Berprestasi",
   deskripsiSingkat: "Madrasah Ibtidaiyah terakreditasi yang memadukan kurikulum Kemenag & Kurikulum Merdeka, tahfidz Al-Qur'an, serta pembiasaan adab Islami.",
@@ -77,7 +77,7 @@ export const siteConfig = {
   kurikulum: "Kurikulum Kemenag & Merdeka",
   npsn: "60708912",
   nsm: "111232170045",
-  yayasan: "Yayasan Al-Khoiriyah Bani Yusuf Batujajar",
+  yayasan: "Yayasan AL-KHOIRIYAH BANI YUSUF Batujajar",
   tahunBerdiri: 2008,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://mialkhoiriyah.sch.id",
   kontak: {
@@ -242,11 +242,11 @@ export const statsData = [
 
 export const principalGreeting = {
   nama: "Ustadzah Aisyah Nurhayati, S.Pd.I., M.Pd.",
-  jabatan: "Kepala Madrasah MI Al-Khoiriyah BANI YUSUF",
+  jabatan: "Kepala Madrasah MI AL-KHOIRIYAH BANI YUSUF",
   foto: "/images/kepala-madrasah.png",
   kutipan: "Pendidikan dasar bukan hanya soal nilai angka, melainkan menanamkan cinta Al-Qur'an, adab mulia, dan rasa ingin tahu sepanjang hayat.",
   sambutan: [
-    "Assalamualaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi MI Al-Khoiriyah BANI YUSUF. Kami percaya bahwa usia madrasah ibtidaiyah adalah masa keemasan pembentukan karakter, kecerdasan spiritual, dan pondasi akademik ananda.",
+    "Assalamualaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi MI AL-KHOIRIYAH BANI YUSUF. Kami percaya bahwa usia madrasah ibtidaiyah adalah masa keemasan pembentukan karakter, kecerdasan spiritual, dan pondasi akademik ananda.",
     "Melalui sinergi Kurikulum Kemenag dan Kurikulum Merdeka, pembiasaan shalat berjamaah, tahfidz bertahap, serta komunikasi intensif antara guru dan wali murid, kami berkomitmen menghadirkan rumah kedua yang aman, hangat, dan membanggakan bagi setiap anak.",
   ],
 };
@@ -538,17 +538,17 @@ export const wartaCategories = [
 export const wartaData: WartaArticle[] = [
   {
     slug: "prestasi-olimpiade-matematika-2027",
-    title: "Siswa MI Al-Khoiriyah Raih Juara 1 Olimpiade Matematika Tingkat Kabupaten",
+    title: "Siswa MI AL-KHOIRIYAH Raih Juara 1 Olimpiade Matematika Tingkat Kabupaten",
     category: "prestasi",
     categoryLabel: "Prestasi Siswa",
-    excerpt: "Siswa kelas 6 MI Al-Khoiriyah BANI YUSUF berhasil meraih Juara 1 dalam Kompetisi Sains & Matematika Madrasah tingkat kabupaten.",
+    excerpt: "Siswa kelas 6 MI AL-KHOIRIYAH BANI YUSUF berhasil meraih Juara 1 dalam Kompetisi Sains & Matematika Madrasah tingkat kabupaten.",
     date: "14 Desember 2026",
     isoDate: "2026-12-14",
-    author: "Tim Humas MI Al-Khoiriyah",
+    author: "Tim Humas MI AL-KHOIRIYAH",
     image: "/images/hero-madrasah.png",
     readTime: "3 menit baca",
     content: [
-      "Alhamdulillah, siswa kelas 6 MI Al-Khoiriyah BANI YUSUF, Ahmad Fauzi, berhasil meraih Juara 1 pada ajang Olimpiade Matematika Tingkat Kabupaten yang diikuti oleh 25 madrasah dan sekolah dasar.",
+      "Alhamdulillah, siswa kelas 6 MI AL-KHOIRIYAH BANI YUSUF, Ahmad Fauzi, berhasil meraih Juara 1 pada ajang Olimpiade Matematika Tingkat Kabupaten yang diikuti oleh 25 madrasah dan sekolah dasar.",
       "Keberhasilan ini merupakan buah dari pembinaan rutin di Klub Olimpiade Madrasah yang dibimbing langsung oleh Bapak Rudi Hartono, S.Pd., Gr., serta dukungan penuh dari orang tua di rumah.",
       "Kepala Madrasah, Ustadzah Aisyah Nurhayati, M.Pd., menyampaikan apresiasi kepada seluruh siswa dan guru pembimbing. Menurut beliau, pendekatan pembelajaran aktif dan logika numerasi yang diterapkan sejak kelas awal terbukti menumbuhkan kepercayaan diri siswa dalam memecahkan soal penalaran.",
       "Semoga prestasi ini menginspirasi siswa lainnya untuk terus bersemangat dalam belajar, rendah hati, dan mengintegrasikan ilmu pengetahuan dengan akhlak mulia.",
@@ -566,7 +566,7 @@ export const wartaData: WartaArticle[] = [
     image: "/images/kegiatan-tahfidz.png",
     readTime: "4 menit baca",
     content: [
-      "Suasana haru dan bangga menyelimuti Mushola Al-Khoiriyah saat digelarnya Munaqosyah Tahfidz Semester Ganjil. Kegiatan ini dihadiri langsung oleh para wali murid untuk menyaksikan kemampuan hafalan putra-putrinya.",
+      "Suasana haru dan bangga menyelimuti Mushola AL-KHOIRIYAH saat digelarnya Munaqosyah Tahfidz Semester Ganjil. Kegiatan ini dihadiri langsung oleh para wali murid untuk menyaksikan kemampuan hafalan putra-putrinya.",
       "Setiap peserta diuji kelancaran hafalan, makharijul huruf, serta hukum tajwid dasar oleh tim penguji internal. Hal ini memastikan kualitas bacaan siswa tidak hanya hafal, tetapi juga tartil dan benar sesuai kaidah.",
       "Program setoran talaqqi 30 menit sebelum pelajaran dimulai menjadi kunci konsistensi anak-anak dalam menjaga hafalan tanpa merasa terbebani.",
     ],
@@ -583,7 +583,7 @@ export const wartaData: WartaArticle[] = [
     image: "/images/hero-madrasah.png",
     readTime: "3 menit baca",
     content: [
-      "MI Al-Khoiriyah BANI YUSUF resmi membuka Penerimaan Peserta Didik Baru (PPDB) Gelombang 1 untuk Tahun Ajaran baru. Orang tua kini dapat melakukan pra-pendaftaran secara online langsung melalui menu PPDB di website ini.",
+      "MI AL-KHOIRIYAH BANI YUSUF resmi membuka Penerimaan Peserta Didik Baru (PPDB) Gelombang 1 untuk Tahun Ajaran baru. Orang tua kini dapat melakukan pra-pendaftaran secara online langsung melalui menu PPDB di website ini.",
       "Pada Gelombang 1, panitia memberikan fasilitas gratis biaya formulir serta kesempatan penjadwalan School Tour agar ayah dan bunda dapat meninjau langsung ruang kelas, mushola, perpustakaan, serta berdiskusi dengan guru.",
       "Calon peserta didik baru dipersyaratkan berusia minimal 6 tahun pada bulan Juli tahun ajaran berjalan. Observasi kesiapan belajar dilakukan dengan pendekatan ramah anak tanpa tes calistung yang memberatkan.",
     ],
@@ -616,7 +616,7 @@ export const agendaRutinMadrasah = [
   {
     hari: "Setiap Jumat",
     kegiatan: "Jumat Berkah, Pembacaan Asmaul Husna & Infaq Sosial Siswa",
-    lokasi: "Mushola Al-Khoiriyah",
+    lokasi: "Mushola AL-KHOIRIYAH",
   },
   {
     hari: "Jadwal Ekstrakurikuler",
@@ -656,7 +656,7 @@ export const testimonialsData = [
 
 export const faqData = [
   {
-    question: "Pukul berapa jam masuk dan pulang sekolah di MI Al-Khoiriyah BANI YUSUF?",
+    question: "Pukul berapa jam masuk dan pulang sekolah di MI AL-KHOIRIYAH BANI YUSUF?",
     answer:
       "Kegiatan belajar dimulai pukul 07:00 WIB dengan pembiasaan shalat Dhuha dan murojaah pagi. Kepulangan untuk Kelas 1–2 pukul 12:30 WIB (setelah shalat Dzuhur berjamaah), sedangkan Kelas 3–6 pukul 14:00 WIB (Senin–Kamis) dan 11:30 WIB pada hari Jumat.",
   },
