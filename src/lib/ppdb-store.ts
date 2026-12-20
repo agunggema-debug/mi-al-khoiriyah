@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { siteConfig } from "./cms";
 
-export const indonesianPhoneRegex = /^(?:\+62|62|0)8[1-9][0-9]{7,11}$/;
+export const indonesianPhoneRegex = /^(?:\+62|62|0)8[1-9]\d{7,11}$/;
 
 export function normalizePhone(phone: string): string {
   const digits = phone.replace(/[^\d]/g, "");
@@ -10,10 +10,7 @@ export function normalizePhone(phone: string): string {
 }
 
 export function sanitizeText(input: string): string {
-  return input
-    .replace(/[<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return input.replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
 }
 
 export const ppdbSchema = z.object({
@@ -30,13 +27,7 @@ export const ppdbSchema = z.object({
   asalTk: z.string().trim().min(2, "Asal TK/RA wajib diisi").max(100),
   namaAyah: z.string().trim().min(2, "Nama ayah wajib diisi").max(100),
   namaIbu: z.string().trim().min(2, "Nama ibu wajib diisi").max(100),
-  noWhatsapp: z
-    .string()
-    .trim()
-    .regex(
-      indonesianPhoneRegex,
-      "Format nomor WhatsApp Indonesia tidak valid (contoh: 081234567890)"
-    ),
+  noWhatsapp: z.string().trim().regex(indonesianPhoneRegex, "Format nomor WhatsApp Indonesia tidak valid (contoh: 081234567890)"),
   alamat: z.string().trim().min(10, "Alamat lengkap minimal 10 karakter").max(300),
   website: z.string().optional(), // Honeypot field
 });
@@ -101,9 +92,7 @@ export function checkRateLimit(key: string, maxRequests = 5, windowMs = 60_000):
     globalStore.__rateLimits = new Map();
   }
   const now = Date.now();
-  const timestamps = (globalStore.__rateLimits.get(key) || []).filter(
-    (t) => now - t < windowMs
-  );
+  const timestamps = (globalStore.__rateLimits.get(key) || []).filter((t) => now - t < windowMs);
   if (timestamps.length >= maxRequests) {
     globalStore.__rateLimits.set(key, timestamps);
     return false;
@@ -127,8 +116,7 @@ export function createRegistration(data: PpdbFormData): PpdbRegistrationRecord {
     tahunAjaran: siteConfig.ppdb.tahunAjaran,
     gelombang: siteConfig.ppdb.gelombang[0]?.nama || "Gelombang 1",
     statusBerkas: "Menunggu Verifikasi Berkas",
-    catatan:
-      "Data pra-pendaftaran telah diterima. Silakan konfirmasi via WhatsApp ke panitia untuk verifikasi berkas.",
+    catatan: "Data pra-pendaftaran telah diterima. Silakan konfirmasi via WhatsApp ke panitia untuk verifikasi berkas.",
     tanggalDaftar: new Date().toISOString().slice(0, 10),
   };
   records.unshift(record);
@@ -140,11 +128,5 @@ export function findRegistration(query: string): PpdbRegistrationRecord | null {
   if (!q) return null;
   const qPhone = normalizePhone(query);
   const records = getRecords();
-  return (
-    records.find(
-      (r) =>
-        r.noRegistrasi.toUpperCase() === q ||
-        (qPhone.length >= 10 && r.noWhatsappNormalized === qPhone)
-    ) || null
-  );
+  return records.find((r) => r.noRegistrasi.toUpperCase() === q || (qPhone.length >= 10 && r.noWhatsappNormalized === qPhone)) || null;
 }

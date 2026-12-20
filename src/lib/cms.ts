@@ -71,7 +71,8 @@ export const siteConfig = {
   namaPendek: "MI AL-KHOIRIYAH",
   subNama: "BANI YUSUF",
   tagline: "Generasi Qur'ani, Berakhlak Mulia & Berprestasi",
-  deskripsiSingkat: "Madrasah Ibtidaiyah terakreditasi yang memadukan kurikulum Kemenag & Kurikulum Merdeka, tahfidz Al-Qur'an, serta pembiasaan adab Islami.",
+  deskripsiSingkat:
+    "MI AL-KHOIRIYAH BANI YUSUF di rancang dengan menggunakan kurikulum terpadu ( baik secara isi maupun metodenya ) yakni antara Kurikulum Kementrian Pendidikan Nasional dengan kurikulum Kementrian Agama Serta Kurikulum ciri khas Yayasan.",
   akreditasi: "Terakreditasi A",
   akreditasiDetail: "Peringkat A (Unggul) - BAN-S/M",
   kurikulum: "Kurikulum Kemenag & Merdeka",
@@ -81,16 +82,16 @@ export const siteConfig = {
   tahunBerdiri: 2008,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://mialkhoiriyah.sch.id",
   kontak: {
-    alamat: "Jl. Salacau No.24, Kp. Sinarmukti RT.03, RW.04 Ds. Salacau Kec. Batujajar Kab. Bandung Barat",
-    alamatSingkat: "Jl. Salacau No.24, Ds. Salacau, Kec. Batujajar, Kab. Bandung Barat",
+    alamat: "Jl. Selacau No.24, Kp. Sinarmukti RT.03, RW.04 Ds. Selacau Kec. Batujajar Kab. Bandung Barat",
+    alamatSingkat: "Jl. Selacau No.24, Ds. Selacau, Kec. Batujajar, Kab. Bandung Barat",
     telepon: "089605307659",
     teleponHref: "tel:089605307659",
     whatsapp: "6289605307659",
     email: "info@mialkhoiriyah.sch.id",
     jamOperasional: "Senin - Jum'at: 07.00 - 15.00 WIB",
     jamSabtu: "Pendaftaran PPDB: Senin - Jum'at (08.00 - 14.00 WIB)",
-    mapsEmbedUrl: "https://www.google.com/maps?q=Jl.+Salacau+No.24,+Salacau,+Batujajar,+Kabupaten+Bandung+Barat,+Jawa+Barat&output=embed",
-    mapsDirectUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Salacau+No.24,+Salacau,+Batujajar,+Kabupaten+Bandung+Barat,+Jawa+Barat",
+    mapsEmbedUrl: "https://www.google.com/maps?q=Jl.+Selacau+No.24,+Selacau,+Batujajar,+Kabupaten+Bandung+Barat,+Jawa+Barat&output=embed",
+    mapsDirectUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Selacau+No.24,+Selacau,+Batujajar,+Kabupaten+Bandung+Barat,+Jawa+Barat",
   },
   sosialMedia: [
     { name: "Instagram", label: "IG", href: "https://instagram.com/mialkhoiriyah.baniyusuf" },
@@ -104,7 +105,7 @@ export const siteConfig = {
     brosurUrl: "/docs/brosur-ppdb-mi-alkhoiriyah.pdf",
     jadwalPendaftaran: {
       hariJam: "Senin - Jum'at (08.00 - 14.00 WIB)",
-      tempat: "Jl. Salacau No.24, Kp. Sinarmukti RT.03, RW.04 Ds. Salacau Kec. Batujajar Kab. Bandung Barat",
+      tempat: "Jl. Selacau No.24, Kp. Sinarmukti RT.03, RW.04 Ds. Selacau Kec. Batujajar Kab. Bandung Barat",
       narahubung: [
         {
           label: "Narahubung PPDB 1",
@@ -177,11 +178,12 @@ export const siteConfig = {
       },
     ],
     syaratPendaftaran: [
-      "Berusia minimal 6 tahun pada 1 Juli tahun ajaran berjalan (prioritas 7 tahun).",
-      "Fotokopi Akta Kelahiran (2 lembar) dan Kartu Keluarga (2 lembar).",
-      "Fotokopi KTP Ayah & Ibu masing-masing 1 lembar.",
-      "Pas foto berwarna ukuran 3x4 (4 lembar, latar merah/biru).",
-      "Surat keterangan lulus / surat keterangan siswa dari TK/RA asal (jika ada).",
+      "Mengisi Formulir Pendaftaran.",
+      "Fotocopy Akta Kelahiran dan Kartu Keluarga.",
+      "Pas Foto 3x4 (4 Lembar).",
+      "Fotocopy Kartu KIP/KPS/PKH ( jika ada).",
+      "Fotocopy Ijazah RA/TK (2 Lembar).",
+      "Fotocopy Raport di legalisir dan surat pindah ( bagi siswa pindahan ).",
     ],
     rincianBiaya: [
       { item: "Formulir & Observasi Kesiapan Belajar", nominal: "Rp 150.000", catatan: "Gratis di Gelombang 1" },
@@ -246,7 +248,7 @@ export const principalGreeting = {
   foto: "/images/kepala-madrasah.png",
   kutipan: "Pendidikan dasar bukan hanya soal nilai angka, melainkan menanamkan cinta Al-Qur'an, adab mulia, dan rasa ingin tahu sepanjang hayat.",
   sambutan: [
-    "Assalamualaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi MI AL-KHOIRIYAH BANI YUSUF. Kami percaya bahwa usia madrasah ibtidaiyah adalah masa keemasan pembentukan karakter, kecerdasan spiritual, dan pondasi akademik ananda.",
+    "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi MI AL-KHOIRIYAH BANI YUSUF. Kami percaya bahwa usia madrasah ibtidaiyah adalah masa keemasan pembentukan karakter, kecerdasan spiritual, dan pondasi akademik ananda.",
     "Melalui sinergi Kurikulum Kemenag dan Kurikulum Merdeka, pembiasaan shalat berjamaah, tahfidz bertahap, serta komunikasi intensif antara guru dan wali murid, kami berkomitmen menghadirkan rumah kedua yang aman, hangat, dan membanggakan bagi setiap anak.",
   ],
 };
